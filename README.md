@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./rust/src/icon.png" width="160" alt="Kapow Icon">
+</p>
+
 # Kapow
 
 A fast, minimalistic comic book reader for `.cbr`, `.cbz`, `.cb7`, `.cbt`, and image folders—built in both **Native Rust/Tauri** (2.3 MB installer) and **Electron**.
@@ -54,4 +58,4 @@ See [MACOS_BUILD_GUIDE.md](./MACOS_BUILD_GUIDE.md) for step-by-step instructions
 
 ## License
 
-Licensed under the **GNU General Public License v3.0 (GPL-3.0-or-later)**. See [`electron/LICENSE`](./electron/LICENSE).
+Licensed under the **GNU General Public License v3.0 (GPL-3.0-or-later)** for both the Rust/Tauri and Electron versions. See [`LICENSE`](./LICENSE).
