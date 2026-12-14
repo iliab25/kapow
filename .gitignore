@@ -1,0 +1,8 @@
+# Dependencies & Build Artifacts
+node_modules/
+rust/src-tauri/target/
+electron/dist/
+installer/
+*.exe
+*.blockmap
+*.log

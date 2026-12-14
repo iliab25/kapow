@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapow - Comic Reader</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+  <div id="app" class="app-container">
+    
+    <!-- Top Header Bar -->
+    <header id="top-bar" class="top-bar">
+      <div class="bar-section bar-left">
+        <div class="app-brand" title="Kapow Comic Reader">
+          <img src="../../icon.png" class="app-icon" width="22" height="22" alt="Kapow Icon" style="border-radius: 4px; object-fit: contain;">
+          <span class="app-title">Kapow</span>
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-open-file" class="btn" title="Open Comic File (Ctrl+O)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
+            <span>Open</span>
+          </button>
+          <button id="btn-open-folder" class="btn" title="Open Image Folder">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+          </button>
+        </div>
+
+        <div id="adjacent-divider" class="divider hidden"></div>
+
+        <div id="adjacent-nav" class="adjacent-nav hidden">
+          <button id="btn-prev-comic" class="btn btn-icon" title="Previous Comic in Folder (Shift+Left)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button id="btn-next-comic" class="btn btn-icon" title="Next Comic in Folder (Shift+Right)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="bar-section bar-center">
+        <div id="comic-title" class="comic-title" title="No comic open">Kapow - Open or Drop Comic</div>
+      </div>
+
+      <div class="bar-section bar-right">
+        <!-- View Mode -->
+        <div class="btn-group">
+          <button id="btn-mode-single" class="btn btn-icon active" title="Single Page (1)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v16h12V4H6z"/></svg>
+          </button>
+          <button id="btn-mode-double" class="btn btn-icon" title="Double Page (2)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4zm9 0a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V4z"/></svg>
+          </button>
+          <button id="btn-mode-continuous" class="btn btn-icon" title="Continuous Scroll / Webtoon (V)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4 3h16v4H4V3zm0 7h16v4H4v-4zm0 7h16v4H4v-4z"/></svg>
+          </button>
+        </div>
+
+        <!-- Fit Mode -->
+        <div class="btn-group">
+          <button id="btn-fit-best" class="btn btn-sm active" title="Fit to Screen (B)">Fit</button>
+          <button id="btn-fit-width" class="btn btn-sm" title="Fit to Width (W)">Width</button>
+          <button id="btn-fit-height" class="btn btn-sm" title="Fit to Height (H)">Height</button>
+          <button id="btn-fit-orig" class="btn btn-sm" title="100% Original Size (O)">1:1</button>
+        </div>
+
+        <!-- Toggles -->
+        <div class="btn-group">
+          <button id="btn-toggle-cover" class="btn btn-sm" title="Cover Offset in Double Mode (C)">Cover</button>
+          <button id="btn-toggle-manga" class="btn btn-sm" title="Manga Right-to-Left Mode (M)">Manga</button>
+        </div>
+
+        <!-- Rotation & Tools -->
+        <div class="btn-group">
+          <button id="btn-rotate-left" class="btn btn-icon" title="Rotate Left 90° (L)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7.11 8.53L5.7 7.11C4.8 8.27 4.24 9.61 4.07 11h2.02c.14-.87.5-1.72 1.02-2.47zM6.09 13H4.07c.17 1.39.72 2.73 1.62 3.89l1.41-1.42c-.52-.75-.88-1.6-1.01-2.47zm1.02 5.36l-1.42 1.42C7.03 20.89 8.7 21.6 10.5 21.87v-2.02c-1.28-.2-2.46-.72-3.41-1.49zm12.82-7.36c-.14-.87-.5-1.72-1.02-2.47l1.41-1.42c.9 1.16 1.45 2.5 1.62 3.89h-2.01zm-2.43-5.36l1.41-1.42C16.97 3.11 15.3 2.4 13.5 2.13v2.02c1.28.2 2.46.72 3.41 1.49zM12 7l-5 5h3v6h4v-6h3l-5-5z"/></svg>
+          </button>
+          <button id="btn-rotate-right" class="btn btn-icon" title="Rotate Right 90° (R)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16.89 8.53l1.41-1.42C19.2 8.27 19.76 9.61 19.93 11h-2.02c-.14-.87-.5-1.72-1.02-2.47zM17.91 13h2.02c-.17 1.39-.72 2.73-1.62 3.89l-1.41-1.42c.52-.75.88-1.6 1.01-2.47zm-1.02 5.36l1.42 1.42c-1.34 1.11-3.01 1.82-4.81 2.09v-2.02c1.28-.2 2.46-.72 3.41-1.49zM4.07 11c.17-1.39.72-2.73 1.62-3.89l1.41 1.42c-.52.75-.88 1.6-1.01 2.47H4.07zm2.43-5.36L5.09 4.22C6.43 3.11 8.1 2.4 9.9 2.13v2.02c-1.28.2-2.46.72-3.41 1.49zM12 7l5 5h-3v6h-4v-6H7l5-5z"/></svg>
+          </button>
+          <button id="btn-toggle-loupe" class="btn btn-icon" title="Magnifying Glass Loupe (Z or hold Right-Click)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </button>
+          <button id="btn-toggle-thumbs" class="btn btn-icon" title="Thumbnail Strip (T)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4 5h4v4H4V5zm6 0h4v4h-4V5zm6 0h4v4h-4V5zM4 11h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 17h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="btn-group">
+          <button id="btn-settings" class="btn btn-icon" title="Settings">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          </button>
+          <button id="btn-shortcuts" class="btn btn-icon" title="Keyboard Shortcuts (?)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
+          </button>
+          <button id="btn-fullscreen" class="btn btn-icon" title="Toggle Fullscreen (F or F11)">
+            <svg id="icon-fullscreen" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          </button>
+        </div>
+
+        <!-- Window Controls -->
+        <div class="window-controls">
+          <button id="btn-win-min" class="win-btn" title="Minimize">&#x2014;</button>
+          <button id="btn-win-max" class="win-btn" title="Maximize">&#x25A2;</button>
+          <button id="btn-win-close" class="win-btn close" title="Close">&#x2715;</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport -->
+    <main id="viewport-container" class="viewport-container">
+      
+      <!-- Welcome Empty State -->
+      <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-card">
+          <div class="welcome-icon">
+            <img src="../../icon.png" width="72" height="72" alt="Kapow Comic Icon" style="filter: drop-shadow(0 6px 16px rgba(0,0,0,0.4));">
+          </div>
+          <h2>Welcome to Kapow</h2>
+          <p class="welcome-subtitle">A fast, modern comic reader for CBR, CBZ, CB7, and image folders</p>
+          
+          <div class="welcome-actions">
+            <button id="btn-welcome-open" class="btn btn-primary btn-large">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
+              <span>Choose Comic File</span>
+            </button>
+            <button id="btn-welcome-folder" class="btn btn-secondary btn-large">
+              <span>Open Image Folder</span>
+            </button>
+          </div>
+
+          <div class="drop-hint">or simply drag & drop files anywhere here</div>
+
+          <!-- Recent Comics Section -->
+          <div id="recent-section" class="recent-section hidden">
+            <h3>Recent Comics</h3>
+            <ul id="recent-list" class="recent-list"></ul>
+          </div>
+
+          <div class="quick-shortcuts-hint">
+            <span><strong>Space / &rarr;</strong> Next Page</span>
+            <span><strong>Backspace / &larr;</strong> Prev Page</span>
+            <span><strong>F</strong> Fullscreen</span>
+            <span><strong>Z</strong> Magnifier Loupe</span>
+            <span><strong>?</strong> All Shortcuts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comic Reading Viewport -->
+      <div id="comic-viewport" class="comic-viewport hidden">
+        <div id="reading-content" class="reading-content">
+          <!-- Dynamically populated page image(s) -->
+        </div>
+
+        <!-- Left/Right Click Navigation Zones -->
+        <div id="zone-prev" class="click-zone zone-left" title="Click or Wheel to go Previous"></div>
+        <div id="zone-center" class="click-zone zone-center" title="Click to toggle HUD"></div>
+        <div id="zone-next" class="click-zone zone-right" title="Click or Wheel to go Next"></div>
+      </div>
+
+      <!-- Magnifying Glass Loupe -->
+      <div id="magnifier-loupe" class="magnifier-loupe hidden">
+        <canvas id="loupe-canvas" width="280" height="280"></canvas>
+        <div class="loupe-ring"></div>
+        <div class="loupe-badge" id="loupe-zoom-text">2.5x</div>
+      </div>
+
+      <!-- Drag & Drop Overlay -->
+      <div id="drop-overlay" class="drop-overlay hidden">
+        <div class="drop-box">
+          <svg viewBox="0 0 24 24" width="48" height="48"><path fill="#4f8cff" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+          <h3>Drop comic file to open</h3>
+          <p>Supports .cbr, .cbz, .cb7, .cbt, .rar, .zip, and folders</p>
+        </div>
+      </div>
+
+      <!-- Notification Toast -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- Loading Overlay -->
+      <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading comic...</div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Scrubber Bar -->
+    <footer id="bottom-bar" class="bottom-bar hidden">
+      <div class="scrubber-controls">
+        <button id="btn-page-prev" class="btn btn-icon" title="Previous Page (Left Arrow, Space, PageUp)">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+
+        <div class="page-indicator" id="page-indicator-btn" title="Click to jump to page (G)">
+          <span id="page-num">0</span> / <span id="page-total">0</span>
+        </div>
+
+        <button id="btn-page-next" class="btn btn-icon" title="Next Page (Right Arrow, PageDown)">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </button>
+
+        <!-- Slider -->
+        <div class="slider-wrapper">
+          <input type="range" id="page-slider" min="1" max="1" value="1" step="1" title="Scrub pages">
+          <div id="slider-tooltip" class="slider-tooltip hidden">1</div>
+        </div>
+
+        <!-- Zoom Level Display -->
+        <div class="zoom-controls">
+          <button id="btn-zoom-out" class="btn btn-icon" title="Zoom Out (-)">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 13H5v-2h14v2z"/></svg>
+          </button>
+          <span id="zoom-label" class="zoom-label">100%</span>
+          <button id="btn-zoom-in" class="btn btn-icon" title="Zoom In (+)">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bottom Thumbnail Strip Tray -->
+    <div id="thumbnail-tray" class="thumbnail-tray hidden">
+      <div class="tray-header">
+        <span>Page Thumbnails</span>
+        <button id="btn-close-tray" class="btn-tray-close" title="Close Thumbnails (T)">&times;</button>
+      </div>
+      <div id="thumbnail-strip" class="thumbnail-strip">
+        <!-- Thumbnails injected dynamically -->
+      </div>
+    </div>
+
+    <!-- Go to Page Modal -->
+    <div id="goto-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h3>Go to Page</h3>
+        <div class="modal-body">
+          <input type="number" id="goto-input" min="1" max="100" placeholder="Page number">
+          <span id="goto-max-label">of 100</span>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-goto-cancel" class="btn">Cancel</button>
+          <button id="btn-goto-ok" class="btn btn-primary">Go</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resume Reading Modal -->
+    <div id="resume-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h3>Resume Reading?</h3>
+        <div class="modal-body" style="display: block; color: var(--text-muted); line-height: 1.5;">
+          <p id="resume-message"></p>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-resume-start-over" class="btn btn-secondary">Start Over</button>
+          <button id="btn-resume-continue" class="btn btn-primary">Continue Reading</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden">
+      <div class="modal-card modal-settings">
+        <div class="modal-header">
+          <h3>Settings</h3>
+          <button id="btn-close-settings" class="btn-modal-close">&times;</button>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row" for="setting-fullscreen">
+            <div class="setting-info">
+              <span class="setting-title">Start in Fullscreen</span>
+              <span class="setting-desc">Launch Kapow in fullscreen mode by default</span>
+            </div>
+            <input type="checkbox" id="setting-fullscreen" class="setting-checkbox">
+          </label>
+
+          <label class="setting-row" for="setting-continue">
+            <div class="setting-info">
+              <span class="setting-title">Continue Reading Prompt</span>
+              <span class="setting-desc">Ask to continue or start over when reopening a comic</span>
+            </div>
+            <input type="checkbox" id="setting-continue" class="setting-checkbox">
+          </label>
+
+          <label class="setting-row" for="setting-esc-close">
+            <div class="setting-info">
+              <span class="setting-title">Close App with Esc / X</span>
+              <span class="setting-desc">Pressing Esc or X closes Kapow</span>
+            </div>
+            <input type="checkbox" id="setting-esc-close" class="setting-checkbox">
+          </label>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">App Theme</span>
+              <span class="setting-desc">Choose light or dark interface</span>
+            </div>
+            <div class="theme-toggle-group">
+              <button type="button" id="btn-theme-dark" class="btn btn-sm active">Dark</button>
+              <button type="button" id="btn-theme-light" class="btn btn-sm">Light</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-settings-done" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="shortcuts-modal" class="modal-overlay hidden">
+      <div class="modal-card modal-large">
+        <div class="modal-header">
+          <h3>Keyboard & Mouse Shortcuts</h3>
+          <button id="btn-close-shortcuts" class="btn-modal-close">&times;</button>
+        </div>
+        <div class="shortcuts-grid">
+          <div class="shortcut-col">
+            <h4>Navigation</h4>
+            <div class="shortcut-row"><kbd>Right</kbd> / <kbd>Space</kbd> / <kbd>PgDn</kbd><span>Next Page</span></div>
+            <div class="shortcut-row"><kbd>Left</kbd> / <kbd>Backspace</kbd> / <kbd>PgUp</kbd><span>Previous Page</span></div>
+            <div class="shortcut-row"><kbd>Home</kbd> / <kbd>End</kbd><span>First / Last Page</span></div>
+            <div class="shortcut-row"><kbd>Shift</kbd> + <kbd>&rarr;</kbd><span>Next Comic in Folder</span></div>
+            <div class="shortcut-row"><kbd>Shift</kbd> + <kbd>&larr;</kbd><span>Previous Comic in Folder</span></div>
+            <div class="shortcut-row"><kbd>G</kbd><span>Go to Page Dialog</span></div>
+          </div>
+          <div class="shortcut-col">
+            <h4>View & Scaling Modes</h4>
+            <div class="shortcut-row"><kbd>1</kbd><span>Single Page View</span></div>
+            <div class="shortcut-row"><kbd>2</kbd><span>Double Page View</span></div>
+            <div class="shortcut-row"><kbd>V</kbd><span>Continuous Scroll (Webtoon)</span></div>
+            <div class="shortcut-row"><kbd>B</kbd><span>Best Fit (Fit Screen)</span></div>
+            <div class="shortcut-row"><kbd>W</kbd><span>Fit to Width</span></div>
+            <div class="shortcut-row"><kbd>H</kbd><span>Fit to Height</span></div>
+            <div class="shortcut-row"><kbd>O</kbd><span>100% Original Size</span></div>
+            <div class="shortcut-row"><kbd>C</kbd><span>Double Page Cover Offset</span></div>
+            <div class="shortcut-row"><kbd>M</kbd><span>Manga Mode (Right-to-Left)</span></div>
+          </div>
+          <div class="shortcut-col">
+            <h4>Tools & Zoom</h4>
+            <div class="shortcut-row"><kbd>Z</kbd> / <kbd>Hold Right-Click</kbd><span>Magnifying Glass Loupe</span></div>
+            <div class="shortcut-row"><kbd>[</kbd> / <kbd>]</kbd><span>Loupe Size - / +</span></div>
+            <div class="shortcut-row"><kbd>+</kbd> / <kbd>-</kbd> / <kbd>Ctrl+Wheel</kbd><span>Zoom In / Out</span></div>
+            <div class="shortcut-row"><kbd>0</kbd><span>Reset Zoom</span></div>
+            <div class="shortcut-row"><kbd>R</kbd> / <kbd>L</kbd><span>Rotate 90° Clockwise / CCW</span></div>
+            <div class="shortcut-row"><kbd>T</kbd><span>Thumbnail Strip Tray</span></div>
+            <div class="shortcut-row"><kbd>F</kbd> / <kbd>F11</kbd><span>Toggle Fullscreen</span></div>
+            <div class="shortcut-row"><kbd>Ctrl</kbd> + <kbd>O</kbd><span>Open Comic Archive</span></div>
+            <div class="shortcut-row"><kbd>Esc</kbd><span>Exit Fullscreen / Close Dialogs</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="loupe.js"></script>
+  <script src="reader.js"></script>
+</body>
+</html>
+

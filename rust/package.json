@@ -1,0 +1,14 @@
+{
+  "name": "kapow",
+  "version": "1.0.0",
+  "description": "Fast, native CBR/CBZ Comic Book Reader",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

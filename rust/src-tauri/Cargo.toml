@@ -1,0 +1,19 @@
+[package]
+name = "kapow"
+version = "1.0.0"
+description = "Fast, native CBR/CBZ Comic Book Reader"
+authors = ["Kapow"]
+license = "GPL-3.0-or-later"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zip = "2"
+natord = "1"
+md5 = "0.7"

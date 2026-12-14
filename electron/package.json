@@ -1,0 +1,84 @@
+{
+  "name": "kapow",
+  "version": "1.0.0",
+  "description": "Fast, modern CBR/CBZ Comic Book Reader",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "test": "node test-extract.js"
+  },
+  "build": {
+    "appId": "com.kapow.reader",
+    "productName": "Kapow",
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "icon.png",
+      "app.ico",
+      "LICENSE",
+      "package.json",
+      "!*.cbr",
+      "!*.cbz",
+      "!*.cb7",
+      "!*.cbt"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "app.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "fileAssociations": [
+      {
+        "ext": "cbr",
+        "name": "Comic Book RAR Archive",
+        "icon": "app.ico"
+      },
+      {
+        "ext": "cbz",
+        "name": "Comic Book ZIP Archive",
+        "icon": "app.ico"
+      },
+      {
+        "ext": "cb7",
+        "name": "Comic Book 7z Archive",
+        "icon": "app.ico"
+      },
+      {
+        "ext": "cbt",
+        "name": "Comic Book TAR Archive",
+        "icon": "app.ico"
+      }
+    ]
+  },
+  "keywords": [
+    "cbr",
+    "cbz",
+    "comic",
+    "reader",
+    "yacreader",
+    "cdisplay"
+  ],
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.3.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "node-unrar-js": "^2.0.2"
+  }
+}
